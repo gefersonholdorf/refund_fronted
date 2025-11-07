@@ -40,7 +40,7 @@ export function RefundDetailPage() {
                 <div className="flex items-center justify-center gap-4">
                     <div className="w-full flex flex-col">
                         <span className="text-[.7rem] text-gray-400">CATEGORIA</span>
-                        <SelectCategories disabled value={data?.refund.category} onValueChange={() => { }} />
+                        <SelectCategories disabled value={data?.refund.category} onChange={() => { }} />
 
                     </div>
                     <div className="w-full flex flex-col">
@@ -51,7 +51,14 @@ export function RefundDetailPage() {
             </div>
 
             <div className="w-full space-y-4">
-                <Button variant="link" className="w-full text-emerald-700 hover:text-emerald-800 cursor-pointer"><Dock />Abrir Comprovante</Button>
+                <Button
+                    variant="link"
+                    className="w-full text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                    disabled
+                >
+                    <Dock />
+                    Abrir Comprovante
+                </Button>
                 <ConfirmDeleteModal openModal={openModal} onSetOpenModal={handleSetOpenModal} refundId={data!.refund.id} />
             </div>
         </div>

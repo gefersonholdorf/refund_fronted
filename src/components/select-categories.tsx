@@ -9,13 +9,20 @@ import {
 } from "@/components/ui/select"
 import type { ComponentProps } from "react"
 
-export interface SelectCategoriesProps extends ComponentProps<typeof Select> { }
+export interface SelectCategoriesProps
+    extends Omit<ComponentProps<typeof Select>, "onValueChange"> {
+    value?: string
+    onChange?: (value: string) => void
+}
 
-export function SelectCategories({ ...props }: SelectCategoriesProps) {
+export function SelectCategories({ value, onChange, ...props }: SelectCategoriesProps) {
     return (
-        <Select {...props}>
+        <Select value={value} onValueChange={onChange} {...props}>
             <SelectTrigger className="w-full">
-                <SelectValue className="disabled:text-gray-900 disabled:font-medium" placeholder="Selecione a Categoria" />
+                <SelectValue
+                    className="disabled:text-gray-900 disabled:font-medium"
+                    placeholder="Selecione a Categoria"
+                />
             </SelectTrigger>
             <SelectContent className="disabled:text-gray-900 disabled:font-medium">
                 <SelectGroup>

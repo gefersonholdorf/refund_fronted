@@ -19,7 +19,7 @@ export function Layout() {
                     >
                         Solicitações de reembolso
                     </Button>
-                    <Button className="bg-emerald-500 hover:bg-emerald-600 text-white cursor-pointer">Nova Solicitação</Button>
+                    <Button onClick={() => navigate('/new-refund')} className="bg-emerald-500 hover:bg-emerald-600 text-white cursor-pointer">Nova Solicitação</Button>
                 </div>
             </div>
             <div className="py-8 lg:w-4/5">

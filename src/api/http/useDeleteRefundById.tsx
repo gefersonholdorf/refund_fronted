@@ -23,13 +23,21 @@ export function useDeleteRefundById() {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['refunds'] });
             toast.success('Reembolso excluído com sucesso!', {
-                position: 'top-center'
+                position: 'top-center',
+                style: {
+                    background: '#10B981',
+                    color: '#fff'
+                }
             })
         },
         onError: (error) => {
             console.error("Erro ao excluir reembolso:", error);
             toast.error('Erro ao tentar remover reembolso!', {
-                position: 'top-center'
+                position: 'top-center',
+                style: {
+                    background: '#EF4444',
+                    color: '#fff'
+                }
             })
         },
     });
