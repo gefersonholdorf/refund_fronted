@@ -46,13 +46,13 @@ export function RefundsPage() {
     }
     return (
         <div className="bg-white rounded-lg shadow w-full space-y-2 p-6">
-            <div className="space-y-4">
+            <div className="space-y-2">
                 <h2 className="text-lg font-bold">Solicitações</h2>
                 <FilteringRefunds onSetFilteringTitle={handleSetFilteringTitle} filteringTitle={filteringTitle || ''} />
                 <Separator className="bg-gray-200" />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-0">
                 {refunds?.refunds.data.map((refund) => (
                     <Refund key={refund.id} refund={refund} />
                 ))}
