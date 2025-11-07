@@ -1,10 +1,8 @@
-# 💸 REFUND!
+# Sistema de Reembolso
 
-> **Refund** — Sistema de reembolsos desenvolvido com foco em produtividade, segurança e experiência do usuário.
+> Sistema de reembolsos desenvolvido como projeto da formação React da Rocketseat.
 
-<p align="center">
-  🎥 <a href="./assets/demonstracao.mp4">Clique aqui para assistir à demonstração completa</a>
-</p>
+🎥 <a href="./src/assets/demonstracao.mp4">Clique aqui para assistir à demonstração completa do projeto</a>
 
 ---
 
