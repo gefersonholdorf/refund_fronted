@@ -2,7 +2,7 @@
 
 > Sistema de reembolsos desenvolvido como projeto da formação React da Rocketseat.
 
-🎥 <a href="./src/assets/demonstracao.mp4">Clique aqui para assistir à demonstração completa do projeto</a>
+![Demonstração do Sistema](./src/assets/demonstracao.gif)
 
 ---
 
