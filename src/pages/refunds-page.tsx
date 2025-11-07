@@ -1,27 +1,70 @@
+import { useRefunds } from "@/api/http/useRefunds";
+import { FilteringRefunds } from "@/components/filtering-refunds";
 import { PaginationComponent } from "@/components/pagination";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Refund } from "@/components/refund";
 import { Separator } from "@/components/ui/separator";
-import { Search } from "lucide-react";
+import { useState } from "react";
+import { useSearchParams } from "react-router";
+
 
 export function RefundsPage() {
+    const [searchParams, setSearchParams] = useSearchParams()
+
+    const q = searchParams.get("q") || "";
+    const page = searchParams.get("page") || undefined;
+
+    const [filteringTitle, setFilteringTitle] = useState<string | undefined>(q ?? undefined)
+    const [filteringPage, setFilteringPage] = useState<string | undefined>(page ?? undefined)
+
+    const { data: refunds, isLoading, isError } = useRefunds(filteringTitle, filteringPage)
+
+    function handleSetFilteringTitle(q: string) {
+        setFilteringTitle(q)
+        setFilteringPage('1')
+        if (q) {
+            setSearchParams({ q: q });
+        } else {
+            setSearchParams({});
+        }
+    }
+
+    function handleSetFilteringPage(page: string) {
+        setFilteringPage(page)
+        if (page) {
+            setSearchParams({ page: page });
+        } else {
+            setSearchParams({});
+        }
+    }
+
+    if (isLoading) {
+        return (<div>Carregando...</div>)
+    }
+
+    if (isError) {
+        return (<div>Carregando...</div>)
+    }
     return (
-        <div className="bg-white rounded-lg shadow w-full p-6">
+        <div className="bg-white rounded-lg shadow w-full space-y-2 p-6">
             <div className="space-y-4">
                 <h2 className="text-lg font-bold">Solicitações</h2>
-
-                <div className="flex items-center justify-center gap-4">
-                    <Input
-                        className="border border-gray-200 p-4"
-                        placeholder="Pesquisar pelo nome..."
-                    />
-                    <Button className="bg-emerald-500 hover:bg-emerald-600"><Search className="text-white" /></Button>
-                </div>
-
+                <FilteringRefunds onSetFilteringTitle={handleSetFilteringTitle} filteringTitle={filteringTitle || ''} />
                 <Separator className="bg-gray-200" />
             </div>
 
-            <PaginationComponent page={1} totalPages={4} />
+            <div className="space-y-1">
+                {refunds?.refunds.data.map((refund) => (
+                    <Refund key={refund.id} refund={refund} />
+                ))}
+            </div>
+
+            {refunds && (
+                <PaginationComponent
+                    page={refunds?.refunds.meta.currentPage}
+                    totalPages={refunds.refunds.meta.lastPage}
+                    onSetFilteringPage={handleSetFilteringPage}
+                />
+            )}
         </div>
     )
 }
