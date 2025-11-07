@@ -1,13 +1,21 @@
 import { useRefundById } from "@/api/http/useRefundById"
+import { ConfirmDeleteModal } from "@/components/confirm-delete-modal"
 import { SelectCategories } from "@/components/select-categories"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Dock } from "lucide-react"
+import { useState } from "react"
 import { useParams } from "react-router"
 
 export function RefundDetailPage() {
     const { id } = useParams()
     const { data, isLoading, isError } = useRefundById(id!)
+
+    const [openModal, setOpenModal] = useState(false)
+
+    function handleSetOpenModal() {
+        setOpenModal(!openModal)
+    }
 
     if (isLoading) {
         return (<div>Carregando...</div>)
@@ -18,7 +26,7 @@ export function RefundDetailPage() {
     }
 
     return (
-        <div className="bg-white rounded-lg shadow w-2/4 m-auto space-y-12 p-6">
+        <div className="bg-white rounded-lg shadow w-2/4 m-auto space-y-18 p-10">
             <div className="space-y-4">
                 <h2 className="text-lg font-bold">Solicitação de reembolso</h2>
                 <p className="text-gray-400 text-sm">Dados da despesa para solicitar reembolso</p>
@@ -44,7 +52,7 @@ export function RefundDetailPage() {
 
             <div className="w-full space-y-4">
                 <Button variant="link" className="w-full text-emerald-700 hover:text-emerald-800 cursor-pointer"><Dock />Abrir Comprovante</Button>
-                <Button className="bg-emerald-500 hover:bg-emerald-600 cursor-pointer w-full">Excluir</Button>
+                <ConfirmDeleteModal openModal={openModal} onSetOpenModal={handleSetOpenModal} refundId={data!.refund.id} />
             </div>
         </div>
     )

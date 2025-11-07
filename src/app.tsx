@@ -3,6 +3,7 @@ import { RefundsPage } from "./pages/refunds-page";
 import { Layout } from "./layout";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RefundDetailPage } from "./pages/refund-detail-page";
+import { Toaster } from "@/components/ui/sonner"
 
 const queryClient = new QueryClient()
 
@@ -17,6 +18,7 @@ export function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      <Toaster />
     </QueryClientProvider>
   )
 }
